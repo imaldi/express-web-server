@@ -10,6 +10,12 @@ router.get("/about", (_, res) => {
   res.send("About page");
 });
 
+/// Request Param
+router.get("/hello{/:name}", (req, res) => {
+  const { name = "stranger" } = req.params;
+  res.send(`Hello, ${name}!`);
+});
+
 router.all("/", (_, res) => {
   res.status(405).send("Halaman tidak dapat diakses dengan method tersebut");
 });
