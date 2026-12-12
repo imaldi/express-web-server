@@ -10,9 +10,26 @@ router.get("/about", (_, res) => {
   res.send("About page");
 });
 
-/// Request Param
-router.get("/hello{/:name}", (req, res) => {
-  const { name = "stranger" } = req.params;
+// Route 1: Menangani permintaan tanpa parameter nama
+router.get("/hello", (req, res) => {
+  const { lang } = req.query;
+
+  if (lang === "id") {
+    return res.send("Hai, stranger!");
+  }
+
+  res.send("Hello, stranger!");
+});
+
+// Route 2: Menangani permintaan dengan parameter nama
+router.get("/hello/:name", (req, res) => {
+  const { name } = req.params;
+  const { lang } = req.query;
+
+  if (lang === "id") {
+    return res.send(`Hai, ${name}!`);
+  }
+
   res.send(`Hello, ${name}!`);
 });
 
